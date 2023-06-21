@@ -58,7 +58,7 @@
 | upload       | путь файла     | Нет                 | upload_start / upload_err    | Начать загрузку файла |
 | upload_chunk | next / last    | данные              | upload_next_chunk / upload_end / upload_err | Загрузка файла |
 | ------------ | -------------- | ------------------- | ---------------------------- | -------- | 
-| ota_url      | flash / fs     | ссылка              | OK / ERR                     | Начать OTA обновление из URL |
+| ota_url      | flash / fs     | ссылка              | OK / ERR / ota_url_ok / ota_url_err | Начать OTA обновление из URL |
 | ota          | flash / fs     | Нет                 | ota_start / ota_err          | Начать OTA обновление |
 | ota_chunk    | next / last    | данные              | ota_next_chunk / ota_end / ota_err | OTA обновление |
 
@@ -71,9 +71,8 @@
 |                   | PIN      | int     | Пин-код в своем формате |
 |                   | version  | str     | Версия прошивки |
 |                   | max_upl  | int     | Размер чанка |
-|                   | esp      | str     | "1" - esp, "0" - не esp; не используется |
 | OK                | Нет      |         | Нет ошибок |
-| ERR               | Нет      |         | Ошибка   |
+| ERR               | Нет      | text    | Текст ошибки   |
 | info              | info     | [str]   | 2 или 13 поле информации (см ниже) |
 | ui                | controls | [{...}] | Компоненты (см ниже) |
 | ----------------- | -------- | ------- | -------- |
