@@ -72,7 +72,7 @@
 |                   | version  | str     | Версия прошивки |
 |                   | max_upl  | int     | Размер чанка |
 | OK                | Нет      |         | Нет ошибок |
-| ERR               | Нет      | text    | Текст ошибки   |
+| ERR               | text     | str     | Текст ошибки   |
 | info              | info     | [str]   | 2 или 13 поле информации (см ниже) |
 | ui                | controls | [{...}] | Компоненты (см ниже) |
 | ----------------- | -------- | ------- | -------- |
@@ -80,23 +80,23 @@
 |                   | gzip     | int     | 1 - ATOMIC_FS_UPDATE, 0 - нет |
 |                   | total    | int     | Всего, байт |
 |                   | used     | int     | Занято, байт |
-| fs_error          | Нет      |         | см `ERR` |
-| fetch_start       | Нет      |         | см `OK`  |
+| fs_error          | Нет      |         | ФС не подключена |
+| fetch_start       | Нет      |         | Скачивание доступно  |
 | fetch_next_chunk  | chunk    | int     | Номер чанка (с 0) |
 |                   | amount   | int     | Кол-во чанков |
 |                   | data     | str     | Данные в base64 |
-| fetch_err         | Нет      |         | см `ERR` |
-| upload_start      | Нет      |         | см `OK`  |
-| upload_next_chunk | Нет      |         | см `OK`  |
-| upload_end        | Нет      |         | см `OK`  |
-| upload_err        | Нет      |         | см `ERR` |
+| fetch_err         | Нет      |         | Ошибка скачивания |
+| upload_start      | Нет      |         | Загрузка доступна  |
+| upload_next_chunk | Нет      |         | Чанк загружен  |
+| upload_end        | Нет      |         | Загрузка завершена  |
+| upload_err        | Нет      |         | Ошибка загрузки |
 | ----------------- | -------- | ------- | -------- |
-| ota_start         | Нет      |         | см `OK`  |
-| ota_err           | Нет      |         | см `ERR` |
-| ota_next_chunk    | Нет      |         | см `OK`  |
-| ota_end           | Нет      |         | см `OK`  |
-| ota_url_ok        | Нет      |         | см `OK`  |
-| ota_url_err       | Нет      |         | см `ERR` |
+| ota_start         | Нет      |         | Обновление разрешено  |
+| ota_err           | Нет      |         | Сбой обновления |
+| ota_next_chunk    | Нет      |         | Чанк получен |
+| ota_end           | Нет      |         | Обновление установлено  |
+| ota_url_ok        | Нет      |         | Обновление установлено  |
+| ota_url_err       | Нет      |         | Сбой обновления |
 
 ### Поля информации (info)
 
