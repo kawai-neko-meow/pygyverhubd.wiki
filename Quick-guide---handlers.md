@@ -10,7 +10,7 @@
 
 ```python
 class MyDevice(Device):
-    async def on_cli(self, command: str):
+    async def on_cli(self, command):
         print(f"Got command {command!r}")
 ```
 
@@ -36,4 +36,38 @@ class MyDevice(Device):
 class MyDevice(Device):
     async def reboot(self):
         os.system("reboot")  # На самом деле перезагрузить
+```
+
+## Обновление в ручном режиме
+
+Для обработки установки обновления вызывается функция `ota_update()`. Если функция поднимает исключение, то процесс обновления прерывается.
+
+### OTA URL
+
+При обновлении по ссылке будет вызвана функция `ota_update(part, url)`, где part - 'flash' или 'fs', url - ссылка.
+
+### OTA из файла
+
+При обновлении из файла функция `ota_update()` вызывается 2 раза: перед началом получения файла как `ota_update(part, check_only=True)`, и после получения файла как `ota_update(part, data)`, где part - 'flash' или 'fs', data - содержимое файла.
+
+```python
+class MyDevice(Device):
+    async def ota_update(self, part, url = None, data = None, check_only = False):
+        if check_only:
+            return
+        if url is not None:
+            print(f"Install update from {url!r}")
+        else:
+            print(f"Install update from file, size={len(data)}")
+```
+
+### Переопределение поведения поиска устройства
+Можно переопределить значение, возвращаемое при поиске. Например, это может пригодиться для изменения значка или названия устройства.
+
+```python
+class MyDevice(Device):
+    async def on_discover(self):
+        data = super().on_discover()
+        data['name'] = random.choice(['My device', 'Test device', 'Random name'])
+        return data
 ```
